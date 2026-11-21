@@ -27,6 +27,11 @@ extends RigidBody3D
 @export var wheel_turn_angle := 0.5 # radians
 @export var wheel_turn_speed := 4.0 # radians
 
+@export_group("Tilt")
+@export var max_tilt := 0.05 # radians
+@export var tilt_speed := 0.1 # radians/s
+@export var max_tilt_ang_vel := 3.0 # radians
+
 @export_group("Input Actions")
 @export var turn_left := "turn_left"
 @export var turn_right := "turn_right"
@@ -48,6 +53,7 @@ extends RigidBody3D
 
 @onready var mesh_shape := $"86Parent"
 @onready var collision_shape := $CollisionShape3D
+@onready var car_body := $"86Parent/86/Car"
 @onready var spoiler := $Striker
 @onready var startup_sound := $StartupSound
 @onready var idle_sound := $IdleSound
@@ -72,6 +78,7 @@ var turn_speed := 0.0
 
 var curr_car_angle := 0.0
 var curr_wheel_angle := 0.0
+var curr_body_tilt := 0.0
 
 var engine_started := false
 var engine_blend := 0.0
@@ -121,6 +128,9 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	
 	state.angular_velocity.y = turn(state.angular_velocity.y, state.step)
 	#print(state.angular_velocity.y)
+	
+	#tilt
+	car_tilt(state.angular_velocity.y, state.step)
 
 func drive(delta: float) -> void:
 	# forward and backward movement
@@ -226,6 +236,11 @@ func wheel_turn(delta: float) -> void:
 	curr_wheel_angle = move_toward(curr_wheel_angle, target_wheel_angle, wheel_turn_speed * delta)
 	wheel_parent_fl.rotation = Vector3(0, curr_wheel_angle, 0)
 	wheel_parent_fr.rotation = Vector3(0, curr_wheel_angle, 0)
+	
+func car_tilt(curr_ang_vel: float, delta: float) -> void:
+	var target_car_tilt := clampf(curr_ang_vel / max_tilt_ang_vel, -1.0, 1.0) * max_tilt
+	curr_body_tilt = move_toward(curr_body_tilt, target_car_tilt, tilt_speed * delta)
+	car_body.rotation = Vector3(curr_body_tilt, 0, 0)
 	
 func check_input_mappings():
 	if not InputMap.has_action(turn_left):
