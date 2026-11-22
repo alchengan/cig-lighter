@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://etkl4b0kxagk" path="res://models/chad/chad.gd" id="4_lxyo8"]
 [ext_resource type="AudioStream" uid="uid://c65508od18sim" path="res://audio/sfx/cig_lighting/zapsplat_nature_fire_flame_air_wind_blow_blast_fast_short_009_21069.mp3" id="6_i08w7"]
 [ext_resource type="AudioStream" uid="uid://beo1sf07xka5r" path="res://audio/sfx/engine/startup.mp3" id="7_mb35c"]
+[ext_resource type="Script" uid="uid://t306aptf3mfj" path="res://objects/car/camera.gd" id="7_oixbx"]
 [ext_resource type="AudioStream" uid="uid://cm2xfyjrmc7mh" path="res://audio/sfx/engine/idle_loop.mp3" id="8_vwv8y"]
 [ext_resource type="AudioStream" uid="uid://dlyaivsh45tow" path="res://audio/sfx/engine/engine_loop.mp3" id="9_iq7h6"]
 [ext_resource type="AudioStream" uid="uid://bh0o4epfe027m" path="res://audio/sfx/tire_skids/gma_tyre_skid_loop_01_883.mp3" id="10_1cqgb"]
@@ -72,7 +73,6 @@ drift_max_turn_speed = 5.0
 drift_turn_accel = 5.0
 drift_reset_turn_accel = 6.0
 max_tilt = 0.1
-tilt_speed = 3.0
 crossfade_duration = 0.2
 max_pitch = 1.4
 volume_boost = 8.0
@@ -136,6 +136,12 @@ shape = SubResource("BoxShape3D_fhr6u")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1128147290]
 transform = Transform3D(-1, 1.3072795e-08, -8.6439826e-08, 0, 0.98875636, 0.14953534, 8.742278e-08, 0.14953534, -0.98875636, 0, 2.7717435, -0.46333468)
+script = ExtResource("7_oixbx")
+max_fov = 110.0
+fov_speed = 30.0
+default_view_pos = Vector3(0, 2.7717435, -0.46333468)
+match_lit_view_pos = Vector3(1.2519855, 0.1141026, 1.7143635)
+cam_move_speed = 5.0
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=991616067]
 shape = SubResource("SphereShape3D_galnl")

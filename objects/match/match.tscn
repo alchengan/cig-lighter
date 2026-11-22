@@ -95,7 +95,6 @@ radius = 0.02
 [node name="Match" type="RigidBody3D" unique_id=1972445050]
 freeze = true
 script = ExtResource("1_7y1jj")
-is_lit = null
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=670665132]
 visible = false
@@ -164,3 +163,5 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_o66vy")
 draw_pass_1 = SubResource("TubeTrailMesh_ic460")
+
+[connection signal="match_lit" from="." to="." method="_on_match_lit"]

@@ -29,7 +29,7 @@ extends RigidBody3D
 
 @export_group("Tilt")
 @export var max_tilt := 0.05 # radians
-@export var tilt_speed := 0.1 # radians/s
+@export var tilt_speed := 6.0 # radians/s
 @export var max_tilt_ang_vel := 3.0 # radians
 
 @export_group("Input Actions")
@@ -112,6 +112,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed(drift): start_drifting.emit()
 	if Input.is_action_just_released(drift): stop_drifting.emit()
 		
+		
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if Input.is_action_just_pressed(reset):
 		global_position = Vector3.ZERO
@@ -131,6 +132,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	
 	#tilt
 	car_tilt(state.angular_velocity.y, state.step)
+	
 
 func drive(delta: float) -> void:
 	# forward and backward movement
